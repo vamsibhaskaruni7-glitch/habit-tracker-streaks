@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Streaks — Habit Tracker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span> Streaks
+    </div>
+    <div id="userBox" class="user-box hidden">
+      <span id="userEmail"></span>
+      <button id="logoutBtn" class="btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- AUTH VIEW -->
+    <section id="authView" class="auth-view">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Log in</button>
+          <button class="tab-btn" data-tab="signup">Sign up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>Email
+            <input type="email" name="email" required autocomplete="username" />
+          </label>
+          <label>Password
+            <input type="password" name="password" required autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn-primary">Log in</button>
+          <p class="form-error" id="loginError"></p>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+          <label>Email
+            <input type="email" name="email" required autocomplete="username" />
+          </label>
+          <label>Password
+            <input type="password" name="password" required minlength="8" autocomplete="new-password" />
+            <small>At least 8 characters</small>
+          </label>
+          <label>Timezone
+            <input type="text" name="timezone" required placeholder="e.g. Asia/Kolkata" />
+            <small>IANA timezone name — <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank" rel="noopener">full list</a></small>
+          </label>
+          <button type="submit" class="btn-primary">Create account</button>
+          <p class="form-error" id="signupError"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- APP VIEW -->
+    <section id="appView" class="app-view hidden">
+      <div class="app-header">
+        <div>
+          <h1>Your habits</h1>
+          <p class="muted" id="todayLabel"></p>
+        </div>
+        <button id="newHabitBtn" class="btn-primary">+ New habit</button>
+      </div>
+
+      <p id="globalError" class="form-error"></p>
+
+      <div id="habitList" class="habit-list"></div>
+      <p id="emptyState" class="empty-state hidden">
+        No habits yet. Add your first one — drink water, read, run — and check in today.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- New habit modal -->
+  <div id="newHabitModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>New habit</h2>
+      <form id="newHabitForm">
+        <label>Name
+          <input type="text" name="name" required placeholder="e.g. Drink water" />
+        </label>
+        <label>Description (optional)
+          <input type="text" name="description" placeholder="e.g. 8 glasses a day" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancelNewHabit">Cancel</button>
+          <button type="submit" class="btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History / backfill modal -->
+  <div id="historyModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="historyHabitName"></h2>
+        <button class="btn-ghost" id="closeHistory">✕</button>
+      </div>
+
+      <form id="backfillForm" class="backfill-form">
+        <label>Backfill a past date
+          <input type="date" name="date" required />
+        </label>
+        <button type="submit" class="btn-primary">Log this date</button>
+      </form>
+      <p class="form-error" id="historyError"></p>
+
+      <div id="historyDates" class="history-dates"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
